@@ -2,7 +2,7 @@
 
 # Exit on any error
 set -e
-
+source ./scripts/env_injector.sh
 echo "🚀 Setting up udown development environment..."
 
 # Install Python version if pyenv is available
