@@ -118,13 +118,12 @@ class Downloader:
         try:
             self._cleanup_temps()
             self._download()
-            # out_file_path: str = self._merge_with_ffmpeg()
-            # print(f"Video downloaded successfully to: {out_file_path}")
+            out_file_path: str = self._merge_with_ffmpeg()
+            print(f"Video downloaded successfully to: {out_file_path}")
         except Exception as e:
             print(f"Video downloaded failed due to unknown error: {str(e)}")
         finally:
-            pass
-            # self._cleanup_temps()
+            self._cleanup_temps()
 
         self.profiler.end_overall_timer()
         self.profiler.print_report()
