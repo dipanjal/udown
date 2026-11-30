@@ -28,7 +28,7 @@ class Downloader:
         self._pre_config()
 
     def _pre_config(self) -> None:
-        self.yt = YouTube(self.url, on_progress_callback=on_progress)
+        self.yt = YouTube(self.url, on_progress_callback=on_progress, client="WEB")
         self.title = Utils.sanitize_filename(self.yt.title)
         self.profiler = Profiler(self.debug)
 
@@ -107,6 +107,9 @@ class Downloader:
             # Wait for all downloads to complete
             concurrent.futures.wait(futures)
 
+            for future in futures:
+                future.result()
+
     def start(self) -> None:
         """Download video and audio, then merge them with FFmpeg."""
         print(f"Downloading: {self.title}")
@@ -115,12 +118,13 @@ class Downloader:
         try:
             self._cleanup_temps()
             self._download()
-            out_file_path: str = self._merge_with_ffmpeg()
-            print(f"Video downloaded successfully to: {out_file_path}")
+            # out_file_path: str = self._merge_with_ffmpeg()
+            # print(f"Video downloaded successfully to: {out_file_path}")
         except Exception as e:
             print(f"Video downloaded failed due to unknown error: {str(e)}")
         finally:
-            self._cleanup_temps()
+            pass
+            # self._cleanup_temps()
 
         self.profiler.end_overall_timer()
         self.profiler.print_report()
