@@ -29,7 +29,7 @@ classifiers = [
 ]
 requires-python = ">=3.9"
 dependencies = [
-    "pytubefix==9.4.1",
+    "pytubefix==11.2.2",
 ]
 
 [project.optional-dependencies]

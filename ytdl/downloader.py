@@ -28,7 +28,7 @@ class Downloader:
         self._pre_config()
 
     def _pre_config(self) -> None:
-        self.yt = YouTube(self.url, on_progress_callback=on_progress)
+        self.yt = YouTube(self.url, on_progress_callback=on_progress, client="WEB")
         self.title = Utils.sanitize_filename(self.yt.title)
         self.profiler = Profiler(self.debug)
 
@@ -106,6 +106,9 @@ class Downloader:
 
             # Wait for all downloads to complete
             concurrent.futures.wait(futures)
+
+            for future in futures:
+                future.result()
 
     def start(self) -> None:
         """Download video and audio, then merge them with FFmpeg."""

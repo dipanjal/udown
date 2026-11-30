@@ -84,10 +84,15 @@ check_build() {
     fi
 }
 
+
 take_confirmation() {
     # Take confirmation before publishing
     echo ""
-    echo "Are you sure you want to publish these files to TestPyPI?"
+    if [[ "$PUBLISH_TEST" == "true" ]]; then
+        echo "You are going to publish your package to TestPyPI?"
+    else
+        echo "You are going to publish your package to to PyPI?"
+    fi
     echo "do you want to continue? (y/n)"
     read -r answer
     if [[ -z "$answer" ]]; then

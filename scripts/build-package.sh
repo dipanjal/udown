@@ -3,6 +3,7 @@
 # Exit on any error
 set -e
 source ./scripts/activate_env.sh
+source ./scripts/env_injector.sh
 
 # Build script for udown package
 
